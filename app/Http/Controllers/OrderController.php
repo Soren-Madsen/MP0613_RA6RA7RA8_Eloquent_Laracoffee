@@ -44,7 +44,7 @@ class OrderController extends Controller
             $data = [
                 "product_id" => $product->id,
                 "user_id" => (int) auth()->user()->id,
-                "quantity" => $validatedData["quantity"]-1,
+                "quantity" => $validatedData["quantity"],
                 "address" => $validatedData["address"],
                 "shipping_address" => $validatedData["address"],
                 "total_price" => $validatedData["total_price"],
@@ -67,7 +67,7 @@ class OrderController extends Controller
             return redirect("/order/order_data");
 
         } catch (\Illuminate\Database\QueryException $exception) {
-            \Log::error('Order creation failed: ' . $exception->getMessage());
+           // Log::error('Order creation failed: ' . $exception->getMessage());
             dd($exception->getMessage());
             return abort(500);
         }
